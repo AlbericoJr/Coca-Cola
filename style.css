@@ -1035,3 +1035,14 @@ h2,
   hyphens: none;
   text-wrap: balance;
 }
+
+/* Cabeçalho fixo ao rolar a página */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
