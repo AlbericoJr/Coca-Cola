@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Sintaxe do JavaScript
+        run: node --check script.js
+      - name: Páginas e arquivos essenciais existem
+        run: |
+          for f in index.html produtos.html sobre.html contato.html 404.html style.css script.js robots.txt sitemap.xml; do
+            test -f "$f" || { echo "faltando: $f"; exit 1; }
+          done
+      - name: Links internos apontam para arquivos reais
+        run: |
+          python3 - << 'PY'
+          import re, pathlib, sys
+          missing = []
+          for page in pathlib.Path('.').glob('*.html'):
+              for href in re.findall(r'(?:href|src)="\./([^"#]+)', page.read_text()):
+                  if not pathlib.Path(href).exists():
+                      missing.append(f"{page}: {href}")
+          if missing:
+              print("\n".join(missing)); sys.exit(1)
+          print("links internos ok")
+          PY
