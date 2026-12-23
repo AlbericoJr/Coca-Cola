@@ -32,9 +32,9 @@
     </a>
 
     <ul class="social">
-      <li><a href="#" aria-label="Facebook"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
-      <li><a href="#" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a></li>
-      <li><a href="#" aria-label="Twitter"><i class="ph-fill ph-twitter-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.facebook.com/cocacola" target="_blank" rel="noopener" aria-label="Facebook oficial da Coca-Cola"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/company/the-coca-cola-company" target="_blank" rel="noopener" aria-label="LinkedIn oficial da Coca-Cola"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://twitter.com/CocaCola" target="_blank" rel="noopener" aria-label="Twitter oficial da Coca-Cola"><i class="ph-fill ph-twitter-logo" aria-hidden="true"></i></a></li>
     </ul>
 
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para o tema claro" aria-pressed="false">
@@ -48,9 +48,9 @@
       </button>
       <ul class="menu" id="menu">
         <li><a href="./index.html" aria-current="page">Home</a></li>
-        <li><a href="#">Produtos</a></li>
-        <li><a href="#">Sobre</a></li>
-        <li><a href="#">Contato</a></li>
+        <li><a href="./produtos.html">Produtos</a></li>
+        <li><a href="./sobre.html">Sobre</a></li>
+        <li><a href="./contato.html">Contato</a></li>
       </ul>
     </nav>
   </header>
@@ -69,12 +69,54 @@
     <section class="copy">
       <p class="badge" data-anim="badge"><b>COCA</b> COLA</p>
       <h1 id="slogan">Vamos fazer juntos, vamos fazer agora.</h1>
-      <p class="sub" data-anim="sub">Vamos fazer um hoje mais saboroso que ontem.</p>
+      <p class="sub" data-anim="sub">O sabor clássico de sempre, agora numa lata 3D que gira na sua mão. Arraste, troque o sabor e sinta a diferença.</p>
+      <div class="cta-row" data-anim="cta">
+        <a class="btn btn-primary" href="./produtos.html">Ver os sabores</a>
+        <a class="btn btn-ghost" href="./sobre.html">Conhecer a história</a>
+      </div>
     </section>
   </main>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>COCA-COLA</span><span class="dot">•</span><span>ZERO AÇÚCAR</span><span class="dot">•</span><span>ORIGINAL</span><span class="dot">•</span><span>BAUNILHA</span><span class="dot">•</span>
+      <span>COCA-COLA</span><span class="dot">•</span><span>ZERO AÇÚCAR</span><span class="dot">•</span><span>ORIGINAL</span><span class="dot">•</span><span>BAUNILHA</span><span class="dot">•</span>
+    </div>
+  </div>
+
+  <section class="section flavors-teaser">
+    <h2 data-reveal>Três sabores, uma lata</h2>
+    <p class="section-sub" data-reveal>Na página de produtos, a lata muda de roupa em 3D: escolha o sabor e gire para ver de todos os ângulos.</p>
+    <div class="flavor-cards">
+      <a class="flavor-card flavor-original" href="./produtos.html#original" data-reveal>
+        <span class="flavor-name">Original</span>
+        <span class="flavor-desc">O clássico vermelho, desde 1886.</span>
+      </a>
+      <a class="flavor-card flavor-zero" href="./produtos.html#zero" data-reveal>
+        <span class="flavor-name">Zero Açúcar</span>
+        <span class="flavor-desc">O mesmo sabor, zero açúcar.</span>
+      </a>
+      <a class="flavor-card flavor-baunilha" href="./produtos.html#baunilha" data-reveal>
+        <span class="flavor-name">Baunilha</span>
+        <span class="flavor-desc">Cremosa, com toque de baunilha.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer-brand">Coca-Cola</p>
+    <nav aria-label="Rodapé">
+      <a href="./index.html">Home</a>
+      <a href="./produtos.html">Produtos</a>
+      <a href="./sobre.html">Sobre</a>
+      <a href="./contato.html">Contato</a>
+    </nav>
+    <p class="footer-note">Projeto de estudo, sem fins comerciais. Coca-Cola é marca de seus respectivos donos.</p>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="./script.js"></script>
 </body>
