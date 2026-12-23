@@ -7,6 +7,15 @@ layout feito no Figma. O hero traz o script da marca ao fundo, a lata em
 destaque e alternância entre tema claro e escuro, com a preferência salva
 no navegador.
 
+## Movimento e lata 3D
+
+- Entrada coreografada com GSAP (timeline) e slogan letra a letra com
+  SplitText, respeitando `prefers-reduced-motion`.
+- Lata modelada em 3D com Three.js, com fundo transparente: arrastar gira
+  com inércia, o mouse no hero inclina a lata e ela gira devagar sozinha
+  quando fica parada. Sem WebGL, volta a imagem original da lata.
+- Parallax do mouse e bolhas subindo atrás da lata.
+
 - Site: https://landing-page-coca-cola-swart.vercel.app/
 - Figma: https://www.figma.com/file/Kn5bUNs5z8BHErHDKqxyWB/Landing-Page---Coca-Cola
 

@@ -8,6 +8,12 @@
   --on-red: #fff8f5;
   --menu-bg: #1e1a19;
   --shadow: rgb(0 0 0 / .45);
+  --bubble-line: rgb(244 0 9 / .55);
+  --bubble-fill: rgb(255 248 245 / .08);
+  --can-shadow: rgb(0 0 0 / .55);
+  --hint-bg: rgb(22 19 19 / .72);
+  --hint-ink: #fff8f5;
+  --hint-line: rgb(255 248 245 / .22);
   --font: 'Inter', system-ui, sans-serif;
   font-size: 62.5%;
 }
@@ -217,6 +223,63 @@ html[data-theme='light'] .icon-moon {
   font-weight: 800;
   margin: 1.1rem 0 .8rem;
   text-wrap: balance;
+}
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -2.4rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--bubble-line);
+  background: var(--bubble-fill);
+}
+
+.can-canvas {
+  display: block;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.can-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: .2rem;
+  translate: -50% 0;
+  width: 20rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--can-shadow), transparent 70%);
+  pointer-events: none;
+}
+
+.can-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3.8rem;
+  translate: -50% 0;
+  z-index: 3;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  background: var(--hint-bg);
+  color: var(--hint-ink);
+  border: 1px solid var(--hint-line);
+  border-radius: 999px;
+  padding: .5rem 1.2rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.copy h1 .char {
+  display: inline-block;
+  will-change: transform;
 }
 
 .copy .sub {

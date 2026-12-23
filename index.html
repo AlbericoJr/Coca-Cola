@@ -26,7 +26,7 @@
   </script>
 </head>
 <body>
-  <header class="header">
+  <header class="header" data-anim="header">
     <a class="logo" href="./index.html" aria-label="Coca-Cola, página inicial">
       <img src="./assets/Coca-Cola_logo.svg" alt="Coca-Cola" width="117" height="38">
     </a>
@@ -58,17 +58,24 @@
   <main class="hero" id="hero">
     <img class="script" id="script-img" src="./assets/Coca-Cola.svg" alt="" aria-hidden="true" width="939" height="306">
 
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
     <div class="can-wrap" id="can-wrap">
       <img class="can" id="can-img" src="./assets/Rectangle.png" alt="Lata de Coca-Cola Zero" width="258" height="413">
+      <div class="can-shadow" id="can-shadow" aria-hidden="true"></div>
+      <p class="can-hint">Arraste a lata para girar</p>
     </div>
 
     <section class="copy">
-      <p class="badge"><b>COCA</b> COLA</p>
+      <p class="badge" data-anim="badge"><b>COCA</b> COLA</p>
       <h1 id="slogan">Vamos fazer juntos, vamos fazer agora.</h1>
-      <p class="sub">Vamos fazer um hoje mais saboroso que ontem.</p>
+      <p class="sub" data-anim="sub">Vamos fazer um hoje mais saboroso que ontem.</p>
     </section>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
