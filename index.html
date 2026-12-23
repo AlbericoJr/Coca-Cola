@@ -1,56 +1,53 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <!--font-->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Landing page de estudo da Coca-Cola feita com HTML, CSS e JavaScript: hero com o script da marca, lata em destaque e tema claro e escuro.">
+  <meta property="og:title" content="Coca-Cola: landing page">
+  <meta property="og:description" content="Vamos fazer juntos, vamos fazer agora. Landing page de estudo com HTML, CSS e JavaScript.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://landing-page-coca-cola-swart.vercel.app/assets/landing_page/landing_page_dark_mode.png">
+  <title>Coca-Cola: landing page</title>
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!--style-->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
-  <!--icons-->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <!--favicon-->
-  <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon">
-  <title>Coca-cola</title>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    // Aplica o tema salvo antes da pintura para não piscar o tema errado.
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) { /* localStorage indisponível: fica o tema escuro padrão */ }
+  </script>
 </head>
-
 <body>
-  <header id="header">
-    <a id="logo" href="./index.html">
-      <img src="./assets/Coca-Cola_logo.svg" alt="Logo da Coca-Cola">
+  <header class="header">
+    <a class="logo" href="./index.html" aria-label="Coca-Cola, página inicial">
+      <img src="./assets/Coca-Cola_logo.svg" alt="Coca-Cola" width="117" height="38">
     </a>
 
-    <ul class="ico">
-      <li>
-        <a href="#"><i class="ph-fill ph-facebook-logo"></i></a>
-      </li>
-      <li>
-        <a href=""><i class="ph-fill ph-linkedin-logo"></i></a>
-      </li>
-      <li>
-        <a href=""><i class="ph-fill ph-twitter-logo"></i></a>
-      </li>
+    <ul class="social">
+      <li><a href="#" aria-label="Facebook"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
+      <li><a href="#" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a></li>
+      <li><a href="#" aria-label="Twitter"><i class="ph-fill ph-twitter-logo" aria-hidden="true"></i></a></li>
     </ul>
 
-    <div class="theme">
-      <input type="checkbox" name="chenge-theme" id="change-theme">
-      <label for="change-theme">
-        <i class="ph-fill ph-sun"></i>
-        <i class="ph-fill ph-moon-stars"></i>
-      </label>
-    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para o tema claro" aria-pressed="false">
+      <i class="ph-fill ph-sun icon-sun" aria-hidden="true"></i>
+      <i class="ph-fill ph-moon-stars icon-moon" aria-hidden="true"></i>
+    </button>
 
-    <nav id="nav">
-      <button aria-label="Abrir Menu" id="btn-mobile" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
-        <span id="hamburger"></span>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <button class="btn-mobile" id="btn-mobile" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"></span>
       </button>
-      <ul id="menu" role="menu">
-        <li><a href="./index.html">Home</a></li>
+      <ul class="menu" id="menu">
+        <li><a href="./index.html" aria-current="page">Home</a></li>
         <li><a href="#">Produtos</a></li>
         <li><a href="#">Sobre</a></li>
         <li><a href="#">Contato</a></li>
@@ -58,29 +55,20 @@
     </nav>
   </header>
 
+  <main class="hero" id="hero">
+    <img class="script" id="script-img" src="./assets/Coca-Cola.svg" alt="" aria-hidden="true" width="939" height="306">
 
-  <main>
-    <div class="container">
-      <div class="coca">
-        <img class="coca" src="./assets/Coca-Cola.svg" alt="Coca-Cola">
-      </div>
-
-      <div class="img-coca">
-        <img src="./assets/Rectangle.png" alt="">
-      </div>
-
-      <div class="conteudo">
-        <h1><span>COCA</span> COLA</h1>
-        <H2>Vamos fazer juntos, vamos fazer agora.</H2>
-        <p>Vamos fazer um hoje mais saboroso que ontem</p>
-      </div>
-
+    <div class="can-wrap" id="can-wrap">
+      <img class="can" id="can-img" src="./assets/Rectangle.png" alt="Lata de Coca-Cola Zero" width="258" height="413">
     </div>
 
-
+    <section class="copy">
+      <p class="badge"><b>COCA</b> COLA</p>
+      <h1 id="slogan">Vamos fazer juntos, vamos fazer agora.</h1>
+      <p class="sub">Vamos fazer um hoje mais saboroso que ontem.</p>
+    </section>
   </main>
 
-  <script src="./sccript.js"></script>
+  <script src="./script.js"></script>
 </body>
-
 </html>

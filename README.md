@@ -1,43 +1,30 @@
 # Landing Page Coca-Cola
-![Logo](https://landing-page-coca-cola-swart.vercel.app/assets/Coca-Cola.svg)
 
-# Coca.Cola
+![Logo](./assets/Coca-Cola.svg)
 
-Projeto criado utilizando HTML, CSS e JavaScrip.
-Foi desenvolvido uma landpage a Coca.cola, com mudandas de temas claro para o escuro.
+Landing page de estudo criada com HTML, CSS e JavaScript, a partir de um
+layout feito no Figma. O hero traz o script da marca ao fundo, a lata em
+destaque e alternância entre tema claro e escuro, com a preferência salva
+no navegador.
 
+- Site: https://landing-page-coca-cola-swart.vercel.app/
+- Figma: https://www.figma.com/file/Kn5bUNs5z8BHErHDKqxyWB/Landing-Page---Coca-Cola
 
-  <a href="https://landing-page-coca-cola-swart.vercel.app/">Coca.Cola</a>
-  
-  <a href="https://www.figma.com/file/Kn5bUNs5z8BHErHDKqxyWB/Landing-Page---Coca-Cola?type=design&node-id=0%3A1&t=82IJrpPHXIuY4AmH-1"> Figma Coca.Cola</a>
+<img src="./assets/landing_page/landing_page_dark_mode.png" alt="Landing page da Coca-Cola com tema escuro" width="500">
+<img src="./assets/landing_page/landing_page_light_mode.jpg" alt="Landing page da Coca-Cola com tema claro" width="500">
+<img src="./assets/landing_page/mobile_dark_mode.jpg" alt="Versão mobile com tema escuro" height="400">
+<img src="./assets/landing_page/mobile_light_mode.jpg" alt="Versão mobile com tema claro" height="400">
 
-  <img src="./assets/landing_page/landing_page_dark_mode.png" alt="Landing Page da coca cola com tema dark" width="500px">
-  
-  <img src="./assets/landing_page/landing_page_light_mode.jpg" alt="Landing Page da coca cola com tema light" width="500px">
+## Como rodar
 
-  <img src="./assets/landing_page/mobile_dark_mode.jpg" alt="Landing Page da coca cola com tema light" height="400px">
+É um site estático, sem build: abra o `index.html` no navegador ou sirva a
+pasta com qualquer servidor estático, por exemplo `npx serve .`.
 
-  
-  <img src="./assets/landing_page/mobile_light_mode.jpg" alt="Landing Page da coca cola com tema light" height="400px">
+## Autor
 
-## Autores
-
-- [@AlbericoJr](https://www.github.com/albericojr)
-
-
-## Demonstração
-
-https://landing-page-coca-cola-swart.vercel.app/
-## Etiquetas
-
-Adicione etiquetas de algum lugar, como: [shields.io](https://shields.io/)
-
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
-[![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/)
-[![AGPL License](https://img.shields.io/badge/license-AGPL-blue.svg)](http://www.gnu.org/licenses/agpl-3.0)
-
+- [@AlbericoJr](https://www.github.com/AlbericoJr)
 
 ## Licença
 
-[MIT](https://choosealicense.com/licenses/mit/)
-
+[MIT](./LICENSE). Projeto de estudo, sem uso comercial; Coca-Cola e o
+script da marca pertencem aos seus respectivos donos.
