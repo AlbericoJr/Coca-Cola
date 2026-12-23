@@ -1009,3 +1009,29 @@ a.flavor-card:hover {
 main:focus {
   outline: none;
 }
+
+/* Título sem vírgula órfã: a quebra de linha respeita as palavras */
+h1 .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cta-row {
+  align-items: stretch;
+}
+
+.cta-row .btn {
+  text-align: center;
+  line-height: 1.25;
+}
+
+/* Nenhum título quebra palavra no meio, em nenhuma página */
+h1,
+h2,
+.flavor-name,
+.footer-brand {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
