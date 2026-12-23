@@ -193,8 +193,11 @@ function initCan3D() {
   }
   renderer.setClearColor(0x000000, 0); // fundo transparente
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  const W = Math.min(380, wrap.clientWidth || 360);
-  const H = 400;
+  function canSize() {
+    const w = Math.max(240, Math.min(380, wrap.clientWidth || 360, window.innerWidth - 32));
+    return { w, h: Math.round(w * 1.08) };
+  }
+  let { w: W, h: H } = canSize();
   renderer.setSize(W, H);
   renderer.domElement.className = 'can-canvas';
   renderer.domElement.setAttribute('role', 'img');
@@ -359,6 +362,16 @@ function initCan3D() {
       state.hoverY = 0;
     });
   }
+
+  window.addEventListener('resize', () => {
+    const next = canSize();
+    if (next.w === W) return;
+    W = next.w;
+    H = next.h;
+    renderer.setSize(W, H);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+  });
 
   const shadow = document.getElementById('can-shadow');
   const start = performance.now();

@@ -817,3 +817,167 @@ a.flavor-card:hover {
     transition: none;
   }
 }
+
+/* Ícones e títulos organizados por tamanho de tela
+   Escala única: título principal, título de seção, título de cartão
+   e selo crescem juntos com clamp, sem salto entre páginas. */
+:root {
+  --title-hero: clamp(3rem, 5.2vw, 4.8rem);
+  --title-section: clamp(2.4rem, 3.6vw, 3.6rem);
+  --title-card: clamp(2rem, 2.4vw, 2.4rem);
+  --badge-size: clamp(2rem, 2.8vw, 2.8rem);
+  --icon-glyph: 2.4rem;
+  --icon-box: 4.4rem;
+}
+
+.copy h1,
+.page-intro h1,
+.page-hero h1 {
+  font-size: var(--title-hero);
+  line-height: 1.12;
+}
+
+.section h2 {
+  font-size: var(--title-section);
+}
+
+.flavor-name {
+  font-size: var(--title-card);
+}
+
+.badge {
+  font-size: var(--badge-size);
+}
+
+.social {
+  font-size: var(--icon-glyph);
+}
+
+.social a,
+.theme-toggle {
+  width: var(--icon-box);
+  height: var(--icon-box);
+  flex: none;
+}
+
+.theme-toggle {
+  font-size: 2.2rem;
+}
+
+.footer-social {
+  justify-content: center;
+}
+
+.marquee-track {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+}
+
+.timeline-year {
+  font-size: clamp(2.6rem, 4vw, 3.8rem);
+}
+
+.timeline-item h2 {
+  font-size: var(--title-card);
+}
+
+.can-wrap {
+  max-width: 100%;
+}
+
+.can-canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet: header respira, títulos descem um degrau */
+@media (max-width: 1024px) {
+  .header {
+    gap: 1rem;
+    padding-inline: clamp(1.2rem, 3vw, 2.4rem);
+  }
+
+  .menu a {
+    padding-inline: .7rem;
+    font-size: 1.55rem;
+  }
+
+  .logo img {
+    height: 3.2rem;
+  }
+}
+
+/* Celular: ícones sociais vão para o rodapé e o header fica
+   só com logo, tema e menu, sem estourar a largura */
+@media (max-width: 760px) {
+  .header .social {
+    display: none;
+  }
+
+  .header {
+    min-height: 6.4rem;
+    gap: .6rem;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .logo img {
+    height: 3rem;
+  }
+
+  .menu {
+    top: 6.4rem;
+  }
+
+  .hero {
+    padding-top: 2.4rem;
+  }
+
+  .copy {
+    max-width: 34rem;
+  }
+
+  .copy .sub,
+  .page-intro .sub,
+  .page-hero .sub {
+    font-size: 1.65rem;
+  }
+
+  .cta-row .btn {
+    flex: 1 1 14rem;
+  }
+
+  .flavor-picker .flavor-btn {
+    flex: 1 1 10rem;
+  }
+
+  .section {
+    padding-block: 4rem;
+  }
+
+  .flavor-card {
+    min-height: 0;
+    padding: 2rem;
+  }
+
+  .footer nav {
+    gap: 1.4rem;
+  }
+}
+
+/* Telas bem pequenas: nada encosta nas bordas */
+@media (max-width: 380px) {
+  .logo img {
+    height: 2.7rem;
+  }
+
+  .can-hint {
+    font-size: 1.15rem;
+    padding: .45rem 1rem;
+  }
+
+  .badge {
+    font-size: 1.9rem;
+  }
+}
