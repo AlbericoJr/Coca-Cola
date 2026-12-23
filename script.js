@@ -420,7 +420,8 @@ function initHeroAnimation() {
   let chars = '#slogan';
   if (window.SplitText) {
     const split = new SplitText('#slogan', {
-      type: 'chars',
+      type: 'words,chars',
+      wordsClass: 'word',
       charsClass: 'char',
     });
     chars = split.chars;
