@@ -981,3 +981,31 @@ a.flavor-card:hover {
     font-size: 1.9rem;
   }
 }
+
+/* Pacote essencial: pular para o conteúdo e lata pelo teclado */
+.skip-link {
+  position: absolute;
+  left: 1.6rem;
+  top: -6rem;
+  z-index: 100;
+  background: var(--red);
+  color: var(--on-red);
+  padding: 1rem 1.6rem;
+  border-radius: 0 0 1.2rem 1.2rem;
+  font-weight: 800;
+  transition: top .25s ease;
+}
+
+.skip-link:focus-visible {
+  top: 0;
+}
+
+.can-canvas:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 4px;
+  border-radius: 2rem;
+}
+
+main:focus {
+  outline: none;
+}

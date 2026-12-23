@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Esta página não existe. Volte para a Home e gire a lata 3D.">
+  <meta property="og:title" content="Página não encontrada: Coca-Cola">
+  <meta property="og:description" content="Fale com a gente: formulário de contato do projeto de estudo, com bolhas 3D ao fundo.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://landing-page-coca-cola-swart.vercel.app/assets/landing_page/landing_page_dark_mode.png">
+  <title>Página não encontrada: Coca-Cola</title>
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header" data-anim="header">
+    <a class="logo" href="./index.html" aria-label="Coca-Cola, página inicial">
+      <img src="./assets/Coca-Cola_logo.svg" alt="Coca-Cola" width="117" height="38">
+    </a>
+
+    <ul class="social">
+      <li><a href="https://www.facebook.com/cocacola" target="_blank" rel="noopener" aria-label="Facebook oficial da Coca-Cola"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/company/the-coca-cola-company" target="_blank" rel="noopener" aria-label="LinkedIn oficial da Coca-Cola"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://twitter.com/CocaCola" target="_blank" rel="noopener" aria-label="Twitter oficial da Coca-Cola"><i class="ph-fill ph-twitter-logo" aria-hidden="true"></i></a></li>
+    </ul>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para o tema claro" aria-pressed="false">
+      <i class="ph-fill ph-sun icon-sun" aria-hidden="true"></i>
+      <i class="ph-fill ph-moon-stars icon-moon" aria-hidden="true"></i>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <button class="btn-mobile" id="btn-mobile" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./produtos.html">Produtos</a></li>
+        <li><a href="./sobre.html">Sobre</a></li>
+        <li><a href="./contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page" id="conteudo" tabindex="-1">
+    <section class="page-intro">
+      <p class="badge"><b>404</b> OPS</p>
+      <h1 id="slogan">Essa página perdeu o gás.</h1>
+      <p class="sub">O endereço que você procurou não existe por aqui. Volta para a Home, gira a lata 3D e escolhe um sabor.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./index.html">Voltar para a Home</a>
+        <a class="btn btn-ghost" href="./produtos.html">Ver os sabores</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">Coca-Cola</p>
+    <nav aria-label="Rodapé">
+      <a href="./index.html">Home</a>
+      <a href="./produtos.html">Produtos</a>
+      <a href="./sobre.html">Sobre</a>
+      <a href="./contato.html">Contato</a>
+    </nav>
+    <p class="footer-note">Projeto de estudo, sem fins comerciais. Coca-Cola é marca de seus respectivos donos.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

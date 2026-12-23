@@ -203,8 +203,9 @@ function initCan3D() {
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.setAttribute(
     'aria-label',
-    'Lata de Coca-Cola Zero em 3D. Arraste para girar.'
+    'Lata de Coca-Cola em 3D. Arraste ou use as setas do teclado para girar.'
   );
+  renderer.domElement.setAttribute('tabindex', '0');
   wrap.appendChild(renderer.domElement);
   if (fallback) fallback.style.display = 'none';
 
@@ -343,11 +344,22 @@ function initCan3D() {
     el.style.cursor = 'grab';
     state.lastInteract = performance.now();
   };
+  el.addEventListener('keydown', (e) => {
+    const step = Math.PI / 8;
+    if (e.key === 'ArrowLeft') state.rotY -= step;
+    else if (e.key === 'ArrowRight') state.rotY += step;
+    else if (e.key === 'ArrowUp') state.rotX = Math.max(-0.5, state.rotX - 0.12);
+    else if (e.key === 'ArrowDown') state.rotX = Math.min(0.5, state.rotX + 0.12);
+    else return;
+    e.preventDefault();
+    state.vel = 0;
+    state.lastInteract = performance.now();
+  });
   el.addEventListener('pointerup', endDrag);
   el.addEventListener('pointercancel', endDrag);
 
   // Inclina seguindo o mouse no hero inteiro (só onde há mouse de verdade)
-  const hero = document.getElementById('hero') || document.querySelector('.page-hero');
+  const hero = document.querySelector('.hero, .page-hero');
   if (
     hero &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -454,7 +466,7 @@ function initHeroAnimation() {
       duration: 0.7,
       ease: 'power3',
     });
-    const heroEl = document.getElementById('hero');
+    const heroEl = document.querySelector('.hero');
     if (heroEl) heroEl.addEventListener('pointermove', (e) => {
       const nx = gsap.utils.clamp(
         -1,
