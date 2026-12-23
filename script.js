@@ -67,21 +67,66 @@ themeToggle.addEventListener('click', () => {
   }
 });
 
+const FLAVORS = {
+  original: {
+    label: 'original',
+    bg: ['#a80006', '#f40009', '#a80006'],
+    scriptTint: '#ffffff',
+    labelInk: '#ffffff',
+    wave: ['#f7c8c8', '#ffffff', '#e8a3a3'],
+    shoulder: 0xc40007,
+    desc: 'O clássico vermelho de sempre, desde 1886. Arraste a lata para ver de todos os ângulos.',
+  },
+  zero: {
+    label: 'zero',
+    bg: ['#050505', '#171717', '#050505'],
+    scriptTint: null, // mantém o vermelho original do script
+    labelInk: '#ffffff',
+    wave: ['#8f9296', '#f2f3f4', '#7d8085'],
+    shoulder: 0x1a1a1a,
+    desc: 'O mesmo sabor de sempre, zero açúcar. Arraste a lata para ver de todos os ângulos.',
+  },
+  baunilha: {
+    label: 'baunilha',
+    bg: ['#e5cfa8', '#f3e5cf', '#e5cfa8'],
+    scriptTint: null,
+    labelInk: '#4a2f1d',
+    wave: ['#c9a877', '#f7ead2', '#b89468'],
+    shoulder: 0xd9bd93,
+    desc: 'Cremosa, com o toque suave da baunilha sobre o sabor clássico. Arraste a lata para girar.',
+  },
+};
+
 function initCan3D() {
   const wrap = document.getElementById('can-wrap');
   const fallback = document.getElementById('can-img');
   const scriptImg = document.getElementById('script-img');
   if (!wrap || !window.THREE) return;
 
-  function makeTexture() {
+  function tintedScript(color) {
+    if (!scriptImg || !scriptImg.complete || !scriptImg.naturalWidth) return null;
+    if (!color) return scriptImg;
+    const c = document.createElement('canvas');
+    c.width = scriptImg.naturalWidth;
+    c.height = scriptImg.naturalHeight;
+    const x = c.getContext('2d');
+    x.drawImage(scriptImg, 0, 0);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = color;
+    x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+
+  function makeTexture(flavorKey) {
+    const flavor = FLAVORS[flavorKey] || FLAVORS.zero;
     const c = document.createElement('canvas');
     c.width = 1024;
     c.height = 1024;
     const x = c.getContext('2d');
     const g = x.createLinearGradient(0, 0, 1024, 0);
-    g.addColorStop(0, '#050505');
-    g.addColorStop(0.5, '#171717');
-    g.addColorStop(1, '#050505');
+    g.addColorStop(0, flavor.bg[0]);
+    g.addColorStop(0.5, flavor.bg[1]);
+    g.addColorStop(1, flavor.bg[2]);
     x.fillStyle = g;
     x.fillRect(0, 0, 1024, 1024);
 
@@ -96,19 +141,20 @@ function initCan3D() {
       x.bezierCurveTo(off + 512, 620, off + 390, 300, off + 452, 0);
       x.closePath();
       const sg = x.createLinearGradient(off + 330, 0, off + 512, 0);
-      sg.addColorStop(0, '#8f9296');
-      sg.addColorStop(0.5, '#f2f3f4');
-      sg.addColorStop(1, '#7d8085');
+      sg.addColorStop(0, flavor.wave[0]);
+      sg.addColorStop(0.5, flavor.wave[1]);
+      sg.addColorStop(1, flavor.wave[2]);
       x.fillStyle = sg;
       x.fill();
       x.restore();
 
       // Script Coca-Cola na vertical
-      if (scriptImg && scriptImg.complete && scriptImg.naturalWidth) {
+      const scriptArt = tintedScript(flavor.scriptTint);
+      if (scriptArt) {
         x.save();
         x.translate(off + 150, 512);
         x.rotate(-Math.PI / 2);
-        x.drawImage(scriptImg, -330, -110, 660, 220);
+        x.drawImage(scriptArt, -330, -110, 660, 220);
         x.restore();
       }
 
@@ -116,17 +162,17 @@ function initCan3D() {
       x.save();
       x.translate(off + 318, 560);
       x.rotate(-Math.PI / 2);
-      x.fillStyle = '#ffffff';
-      x.font = '300 118px Inter, Arial, sans-serif';
+      x.fillStyle = flavor.labelInk;
+      x.font = '300 ' + (flavor.label.length > 5 ? 84 : 118) + 'px Inter, Arial, sans-serif';
       x.textAlign = 'center';
       x.textBaseline = 'middle';
-      x.fillText('zero', 0, 0);
+      x.fillText(flavor.label, 0, 0);
       x.restore();
 
       x.save();
       x.translate(off + 318, 150);
       x.rotate(-Math.PI / 2);
-      x.fillStyle = '#e8e8e8';
+      x.fillStyle = flavor.labelInk;
       x.font = '700 30px Inter, Arial, sans-serif';
       x.textAlign = 'center';
       x.fillText('REAL TASTE', 0, 0);
@@ -186,13 +232,14 @@ function initCan3D() {
     metalness: 0.65,
     roughness: 0.4,
   });
+  const bodyMaterial = new THREE.MeshStandardMaterial({
+    map: makeTexture('zero'),
+    metalness: 0.5,
+    roughness: 0.34,
+  });
   const body = new THREE.Mesh(
     new THREE.CylinderGeometry(1, 1, 3.05, 96, 1, true),
-    new THREE.MeshStandardMaterial({
-      map: makeTexture(),
-      metalness: 0.5,
-      roughness: 0.34,
-    })
+    bodyMaterial
   );
   can.add(body);
   const shoulder = new THREE.Mesh(
@@ -245,6 +292,16 @@ function initCan3D() {
   };
   const cur = { rotY: state.rotY, rotX: state.rotX };
   window.__canState = state;
+  window.__setFlavor = (flavorKey) => {
+    const flavor = FLAVORS[flavorKey];
+    if (!flavor) return;
+    const old = bodyMaterial.map;
+    bodyMaterial.map = makeTexture(flavorKey);
+    bodyMaterial.needsUpdate = true;
+    if (old) old.dispose();
+    darkMetal.color.setHex(flavor.shoulder);
+    if (!prefersReducedMotion) state.rotY += Math.PI * 2;
+  };
 
   if (window.gsap && !prefersReducedMotion) {
     gsap.from(state, {
@@ -287,7 +344,7 @@ function initCan3D() {
   el.addEventListener('pointercancel', endDrag);
 
   // Inclina seguindo o mouse no hero inteiro (só onde há mouse de verdade)
-  const hero = document.getElementById('hero');
+  const hero = document.getElementById('hero') || document.querySelector('.page-hero');
   if (
     hero &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches
@@ -348,31 +405,27 @@ function initHeroAnimation() {
     defaults: { ease: 'power3.out' },
     onComplete: startBubbles,
   });
-  tl.from('[data-anim="header"]', { y: -26, autoAlpha: 0, duration: 0.6 })
-    .from(
-      '#script-img',
-      { scale: 0.9, x: -46, autoAlpha: 0, duration: 1.05, ease: 'power2.out' },
-      '-=.35'
-    )
-    .from(
-      '#can-wrap',
-      { y: 90, scale: 0.92, autoAlpha: 0, duration: 1.05, ease: 'back.out(1.2)' },
-      '-=.72'
-    )
-    .from('[data-anim="badge"]', { x: 44, autoAlpha: 0, duration: 0.55 }, '-=.55')
-    .from(
-      chars,
-      {
-        y: 28,
-        rotationX: -55,
-        autoAlpha: 0,
-        duration: 0.62,
-        stagger: 0.017,
-        ease: 'expo.out',
-      },
-      '-=.32'
-    )
-    .from('[data-anim="sub"]', { y: 18, autoAlpha: 0, duration: 0.5 }, '-=.3');
+  const step = (target, vars, position) => {
+    if (document.querySelector(target)) tl.from(target, vars, position);
+  };
+  step('[data-anim="header"]', { y: -26, autoAlpha: 0, duration: 0.6 });
+  step('#script-img:not([hidden])', { scale: 0.9, x: -46, autoAlpha: 0, duration: 1.05, ease: 'power2.out' }, '-=.35');
+  step('#can-wrap', { y: 90, scale: 0.92, autoAlpha: 0, duration: 1.05, ease: 'back.out(1.2)' }, '-=.72');
+  step('[data-anim="badge"]', { x: 44, autoAlpha: 0, duration: 0.55 }, '-=.55');
+  tl.from(
+    chars,
+    {
+      y: 28,
+      rotationX: -55,
+      autoAlpha: 0,
+      duration: 0.62,
+      stagger: 0.017,
+      ease: 'expo.out',
+    },
+    '-=.32'
+  );
+  step('[data-anim="sub"]', { y: 18, autoAlpha: 0, duration: 0.5 }, '-=.3');
+  step('[data-anim="cta"]', { y: 18, autoAlpha: 0, duration: 0.5 }, '-=.32');
 
   // Parallax do mouse: script e lata em profundidades diferentes
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -388,7 +441,8 @@ function initHeroAnimation() {
       duration: 0.7,
       ease: 'power3',
     });
-    document.getElementById('hero').addEventListener('pointermove', (e) => {
+    const heroEl = document.getElementById('hero');
+    if (heroEl) heroEl.addEventListener('pointermove', (e) => {
       const nx = gsap.utils.clamp(
         -1,
         1,
@@ -434,3 +488,151 @@ function startBubbles() {
 
 initCan3D();
 initHeroAnimation();
+
+
+/* ------------------------------------------------------------------ */
+/* Páginas internas: sabores, reveals no scroll, contato e bolhas 3D   */
+/* ------------------------------------------------------------------ */
+function initFlavorPicker() {
+  const buttons = document.querySelectorAll('.flavor-btn');
+  if (!buttons.length) return;
+  const desc = document.getElementById('flavor-desc');
+
+  function select(key, focus) {
+    buttons.forEach((btn) => {
+      const active = btn.dataset.flavor === key;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+      if (active && focus) btn.focus();
+    });
+    if (desc && FLAVORS[key]) desc.textContent = FLAVORS[key].desc;
+    if (window.__setFlavor) window.__setFlavor(key);
+  }
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => select(btn.dataset.flavor, false));
+  });
+
+  const fromHash = window.location.hash.replace('#', '');
+  if (FLAVORS[fromHash] && fromHash !== 'zero') {
+    // Espera a lata 3D nascer para trocar a roupa dela.
+    setTimeout(() => select(fromHash, false), 350);
+  }
+}
+
+function initReveals() {
+  if (!window.gsap || !window.ScrollTrigger || prefersReducedMotion) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('[data-reveal]').forEach((el) => {
+    gsap.from(el, {
+      y: 36,
+      autoAlpha: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' },
+    });
+  });
+}
+
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const success = document.getElementById('form-success');
+
+  function check(id, valid) {
+    const field = document.getElementById('field-' + id);
+    const error = document.getElementById('error-' + id);
+    field.setAttribute('aria-invalid', String(!valid));
+    if (error) error.hidden = valid;
+    return valid;
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = document.getElementById('field-name').value.trim();
+    const email = document.getElementById('field-email').value.trim();
+    const message = document.getElementById('field-message').value.trim();
+    const okName = check('name', name.length > 1);
+    const okEmail = check('email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+    const okMessage = check('message', message.length > 2);
+    if (!okName || !okEmail || !okMessage) {
+      success.hidden = true;
+      form.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
+    success.textContent =
+      'Valeu, ' + name.split(' ')[0] + '! Sua mensagem foi registrada aqui na tela. Como este é um projeto de estudo, nada foi enviado para um servidor.';
+    success.hidden = false;
+    form.reset();
+  });
+}
+
+function initBubbles3D() {
+  const canvas = document.getElementById('bubbles-3d');
+  if (!canvas || !window.THREE || prefersReducedMotion) return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch (e) {
+    return;
+  }
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+  camera.position.z = 9;
+
+  const count = 260;
+  const positions = new Float32Array(count * 3);
+  const speeds = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 18;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 6;
+    speeds[i] = 0.15 + Math.random() * 0.5;
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const material = new THREE.PointsMaterial({
+    color: 0xf40009,
+    size: 0.09,
+    transparent: true,
+    opacity: 0.55,
+    depthWrite: false,
+  });
+  const points = new THREE.Points(geometry, material);
+  scene.add(points);
+
+  function resize() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const start = performance.now();
+  let last = start;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const pos = geometry.attributes.position.array;
+    for (let i = 0; i < count; i++) {
+      pos[i * 3 + 1] += speeds[i] * dt;
+      pos[i * 3] += Math.sin(now / 900 + i) * 0.0016;
+      if (pos[i * 3 + 1] > 6.5) pos[i * 3 + 1] = -6.5;
+    }
+    geometry.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(tick);
+}
+
+initFlavorPicker();
+initReveals();
+initContactForm();
+initBubbles3D();

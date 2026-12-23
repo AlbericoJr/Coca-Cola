@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Escolha o sabor e gire a lata 3D: Original, Zero Açúcar e Baunilha.">
+  <meta property="og:title" content="Produtos: Coca-Cola">
+  <meta property="og:description" content="Escolha o sabor e gire a lata 3D: Original, Zero Açúcar e Baunilha.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://landing-page-coca-cola-swart.vercel.app/assets/landing_page/landing_page_dark_mode.png">
+  <title>Produtos: Coca-Cola</title>
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body data-page="produtos">
+  <header class="header" data-anim="header">
+    <a class="logo" href="./index.html" aria-label="Coca-Cola, página inicial">
+      <img src="./assets/Coca-Cola_logo.svg" alt="Coca-Cola" width="117" height="38">
+    </a>
+
+    <ul class="social">
+      <li><a href="https://www.facebook.com/cocacola" target="_blank" rel="noopener" aria-label="Facebook oficial da Coca-Cola"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/company/the-coca-cola-company" target="_blank" rel="noopener" aria-label="LinkedIn oficial da Coca-Cola"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://twitter.com/CocaCola" target="_blank" rel="noopener" aria-label="Twitter oficial da Coca-Cola"><i class="ph-fill ph-twitter-logo" aria-hidden="true"></i></a></li>
+    </ul>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para o tema claro" aria-pressed="false">
+      <i class="ph-fill ph-sun icon-sun" aria-hidden="true"></i>
+      <i class="ph-fill ph-moon-stars icon-moon" aria-hidden="true"></i>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <button class="btn-mobile" id="btn-mobile" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./produtos.html" aria-current="page">Produtos</a></li>
+        <li><a href="./sobre.html">Sobre</a></li>
+        <li><a href="./contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <img id="script-img" src="./assets/Coca-Cola.svg" alt="" aria-hidden="true" width="939" height="306" hidden>
+    <section class="page-hero">
+      <div class="copy">
+        <p class="badge"><b>COCA</b> COLA</p>
+        <h1 id="slogan">Escolha o sabor, gire a lata.</h1>
+        <p class="sub" id="flavor-desc">O mesmo sabor de sempre, zero açúcar. Arraste a lata para ver de todos os ângulos.</p>
+        <div class="flavor-picker" role="group" aria-label="Escolher sabor">
+          <button type="button" class="flavor-btn" data-flavor="original" aria-pressed="false">Original</button>
+          <button type="button" class="flavor-btn is-active" data-flavor="zero" aria-pressed="true">Zero Açúcar</button>
+          <button type="button" class="flavor-btn" data-flavor="baunilha" aria-pressed="false">Baunilha</button>
+        </div>
+      </div>
+      <div class="can-wrap" id="can-wrap">
+        <img class="can" id="can-img" src="./assets/Rectangle.png" alt="Lata de Coca-Cola Zero" width="258" height="413">
+        <div class="can-shadow" id="can-shadow" aria-hidden="true"></div>
+        <p class="can-hint">Arraste a lata para girar</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-reveal>Para cada momento</h2>
+      <div class="flavor-cards">
+        <article class="flavor-card flavor-original" id="original" data-reveal>
+          <span class="flavor-name">Original</span>
+          <span class="flavor-desc">O clássico que nasceu em Atlanta em 1886 e virou o refrigerante mais conhecido do mundo.</span>
+        </article>
+        <article class="flavor-card flavor-zero" id="zero" data-reveal>
+          <span class="flavor-name">Zero Açúcar</span>
+          <span class="flavor-desc">Para quem quer o sabor de sempre sem açúcar, na lata preta que você gira aqui em cima.</span>
+        </article>
+        <article class="flavor-card flavor-baunilha" id="baunilha" data-reveal>
+          <span class="flavor-name">Baunilha</span>
+          <span class="flavor-desc">A versão cremosa, com o toque suave da baunilha sobre o sabor clássico.</span>
+        </article>
+      </div>
+      <p class="section-sub" data-reveal>Quer falar com a gente sobre os sabores? <a class="inline-link" href="./contato.html">Passa na página de contato</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">Coca-Cola</p>
+    <nav aria-label="Rodapé">
+      <a href="./index.html">Home</a>
+      <a href="./produtos.html">Produtos</a>
+      <a href="./sobre.html">Sobre</a>
+      <a href="./contato.html">Contato</a>
+    </nav>
+    <p class="footer-note">Projeto de estudo, sem fins comerciais. Coca-Cola é marca de seus respectivos donos.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

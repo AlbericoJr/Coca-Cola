@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="De Atlanta em 1886 ao Brasil: a história por trás da lata, e deste projeto de estudo.">
+  <meta property="og:title" content="Sobre: Coca-Cola">
+  <meta property="og:description" content="De Atlanta em 1886 ao Brasil: a história por trás da lata, e deste projeto de estudo.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://landing-page-coca-cola-swart.vercel.app/assets/landing_page/landing_page_dark_mode.png">
+  <title>Sobre: Coca-Cola</title>
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body data-page="sobre">
+  <header class="header" data-anim="header">
+    <a class="logo" href="./index.html" aria-label="Coca-Cola, página inicial">
+      <img src="./assets/Coca-Cola_logo.svg" alt="Coca-Cola" width="117" height="38">
+    </a>
+
+    <ul class="social">
+      <li><a href="https://www.facebook.com/cocacola" target="_blank" rel="noopener" aria-label="Facebook oficial da Coca-Cola"><i class="ph-fill ph-facebook-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://www.linkedin.com/company/the-coca-cola-company" target="_blank" rel="noopener" aria-label="LinkedIn oficial da Coca-Cola"><i class="ph-fill ph-linkedin-logo" aria-hidden="true"></i></a></li>
+      <li><a href="https://twitter.com/CocaCola" target="_blank" rel="noopener" aria-label="Twitter oficial da Coca-Cola"><i class="ph-fill ph-twitter-logo" aria-hidden="true"></i></a></li>
+    </ul>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para o tema claro" aria-pressed="false">
+      <i class="ph-fill ph-sun icon-sun" aria-hidden="true"></i>
+      <i class="ph-fill ph-moon-stars icon-moon" aria-hidden="true"></i>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Principal">
+      <button class="btn-mobile" id="btn-mobile" type="button" aria-label="Abrir menu" aria-haspopup="true" aria-controls="menu" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./produtos.html">Produtos</a></li>
+        <li><a href="./sobre.html" aria-current="page">Sobre</a></li>
+        <li><a href="./contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-intro">
+      <p class="badge"><b>COCA</b> COLA</p>
+      <h1 id="slogan">Uma história que borbulha desde 1886.</h1>
+      <p class="sub">Do balcão de uma farmácia em Atlanta para mais de 200 países: a Coca-Cola virou sinônimo de refrigerante, e a garrafa contour, um ícone do design.</p>
+    </section>
+
+    <section class="section timeline" aria-label="Linha do tempo">
+      <article class="timeline-item" data-reveal>
+        <p class="timeline-year">1886</p>
+        <div>
+          <h2>Nasce em Atlanta</h2>
+          <p>O farmacêutico John Pemberton cria a fórmula e serve o primeiro copo na Jacobs' Pharmacy, vendido a cinco centavos.</p>
+        </div>
+      </article>
+      <article class="timeline-item" data-reveal>
+        <p class="timeline-year">1916</p>
+        <div>
+          <h2>A garrafa contour</h2>
+          <p>Para ser reconhecida até no escuro, nasce a garrafa com curvas que virou um dos desenhos industriais mais famosos do mundo.</p>
+        </div>
+      </article>
+      <article class="timeline-item" data-reveal>
+        <p class="timeline-year">1942</p>
+        <div>
+          <h2>Chega ao Brasil</h2>
+          <p>A primeira fábrica brasileira abre no Rio de Janeiro e o refrigerante começa a fazer parte da mesa do país.</p>
+        </div>
+      </article>
+      <article class="timeline-item" data-reveal>
+        <p class="timeline-year">2023</p>
+        <div>
+          <h2>Este projeto</h2>
+          <p>Um estudo de HTML, CSS e JavaScript feito a partir de um layout no Figma, com tema claro e escuro.</p>
+        </div>
+      </article>
+      <article class="timeline-item" data-reveal>
+        <p class="timeline-year">2026</p>
+        <div>
+          <h2>A lata ganha vida</h2>
+          <p>GSAP coreografa a entrada, o Three.js modela a lata em 3D e você gira, troca o sabor e explora as páginas.</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>DESDE 1886</span><span class="dot">•</span><span>ATLANTA</span><span class="dot">•</span><span>BRASIL DESDE 1942</span><span class="dot">•</span>
+        <span>DESDE 1886</span><span class="dot">•</span><span>ATLANTA</span><span class="dot">•</span><span>BRASIL DESDE 1942</span><span class="dot">•</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-brand">Coca-Cola</p>
+    <nav aria-label="Rodapé">
+      <a href="./index.html">Home</a>
+      <a href="./produtos.html">Produtos</a>
+      <a href="./sobre.html">Sobre</a>
+      <a href="./contato.html">Contato</a>
+    </nav>
+    <p class="footer-note">Projeto de estudo, sem fins comerciais. Coca-Cola é marca de seus respectivos donos.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
